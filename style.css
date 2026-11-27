@@ -1,0 +1,137 @@
+/* Student Dashboard and Mark Card */
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff0f5;
+    color: #6d4055;
+}
+
+.dashboard,
+.markcard {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(180, 100, 140, 0.15);
+}
+
+h1, h2 {
+    color: #c45b87;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+}
+
+.summary-card {
+    background: #ffe0ec;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 25px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #e9a8c2;
+    color: white;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid #f3c7d8;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background: #fff0f5;
+}
+
+.add-btn,
+.view-btn,
+.back-btn {
+    display: inline-block;
+    padding: 11px 18px;
+    margin: 10px 5px;
+    background: #d879a0;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.add-btn:hover,
+.view-btn:hover,
+.back-btn:hover {
+    background: #bd5683;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #e9a8c2;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+label {
+    font-weight: bold;
+}
+
+.student-info,
+.result-details {
+    background: #fff0f5;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 12px;
+}
+
+/* Manage Students Section */
+.manage-students {
+    background: #fff;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 900px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.15);
+}
+
+.manage-students h2 {
+    color: #d63384;
+    margin-bottom: 8px;
+}
+
+.manage-student-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-top: 12px;
+    background: #fff0f5;
+    border-radius: 12px;
+}
+
+.delete-btn {
+    background: #e75480;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #c2185b;
+}
+
