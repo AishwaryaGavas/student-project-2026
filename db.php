@@ -1,4 +1,3 @@
-
 <?php
 
 $host = getenv('DB_HOST') ?: '';
@@ -7,10 +6,23 @@ $username = getenv('DB_USER') ?: '';
 $password = getenv('DB_PASSWORD') ?: '';
 $database = getenv('DB_NAME') ?: '';
 
-$conn = new mysqli($host, $username, $password, $database, $port);
+$conn = mysqli_init();
 
-if ($conn->connect_error) {
-    error_log("Database connection failed: " . $conn->connect_error);
+mysqli_ssl_set($conn, null, null, null, null, null);
+
+$connected = mysqli_real_connect(
+    $conn,
+    $host,
+    $username,
+    $password,
+    $database,
+    $port,
+    null,
+    MYSQLI_CLIENT_SSL
+);
+
+if (!$connected) {
+    error_log("Database connection failed: " . mysqli_connect_error());
     die("Database connection failed. Please try again later.");
 }
 
