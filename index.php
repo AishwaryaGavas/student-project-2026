@@ -22,7 +22,6 @@ $students = $conn->query(
     <title>Student Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <div class="dashboard">
@@ -38,12 +37,12 @@ $students = $conn->query(
     <h2>Student Academic Records</h2>
 
     <div style="overflow-x:auto;">
-
         <table>
             <tr>
                 <th>USN</th>
                 <th>Student Name</th>
                 <th>Percentage</th>
+                <th>Grade</th>
                 <th>Result</th>
                 <th>Semester</th>
                 <th>Term</th>
@@ -65,6 +64,28 @@ $students = $conn->query(
             $stmt->execute();
             $mark = $stmt->get_result()->fetch_assoc();
             $stmt->close();
+
+            $grade = "—";
+
+            if ($mark) {
+                $percentage = (float)$mark['percentage'];
+
+                if ($percentage > 90) {
+                    $grade = "A+";
+                } elseif ($percentage > 80) {
+                    $grade = "A";
+                } elseif ($percentage > 70) {
+                    $grade = "B+";
+                } elseif ($percentage > 60) {
+                    $grade = "B";
+                } elseif ($percentage > 50) {
+                    $grade = "C+";
+                } elseif ($percentage >= 40) {
+                    $grade = "C";
+                } else {
+                    $grade = "F";
+                }
+            }
             ?>
 
             <tr>
@@ -75,6 +96,8 @@ $students = $conn->query(
                 <td>
                     <?php echo $mark ? $mark['percentage'] . '%' : 'Not Available'; ?>
                 </td>
+
+                <td><?php echo $grade; ?></td>
 
                 <td>
                     <?php echo $mark ? htmlspecialchars($mark['result']) : '—'; ?>
@@ -111,7 +134,7 @@ $students = $conn->query(
                 </td>
 
                 <td>
-                    <a href="marks_card_login.php?semester=<?php echo $semester; ?>&term=<?php echo $term; ?>"
+                    <a href="marks_card.php?id=<?php echo $student['id']; ?>&semester=<?php echo $semester; ?>&term=<?php echo $term; ?>"
                        class="add-btn">
                         View Marks Card
                     </a>
@@ -119,15 +142,12 @@ $students = $conn->query(
             </tr>
 
             <?php endwhile; ?>
-
         </table>
-
     </div>
 
     <?php if (isset($_SESSION['admin_id'])): ?>
 
     <section class="manage-students">
-
         <h2>Manage Students</h2>
         <p>Delete student records from your website.</p>
 
@@ -139,32 +159,24 @@ $students = $conn->query(
         while ($student = $manageResult->fetch_assoc()):
         ?>
 
-            <div class="manage-student-row">
+        <div class="manage-student-row">
+            <span>
+                <?php echo htmlspecialchars($student['name']); ?>
+                (Roll No: <?php echo htmlspecialchars($student['roll_no']); ?>)
+            </span>
 
-                <span>
-                    <?php echo htmlspecialchars($student['name']); ?>
-                    (Roll No: <?php echo htmlspecialchars($student['roll_no']); ?>)
-                </span>
-
-                <form action="delete_student.php" method="POST"
-                      onsubmit="return confirm('Are you sure you want to delete this student?');">
-
-                    <input type="hidden" name="id"
-                           value="<?php echo $student['id']; ?>">
-
-                    <button type="submit" class="delete-btn">Delete</button>
-
-                </form>
-
-            </div>
+            <form action="delete_student.php" method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete this student?');">
+                <input type="hidden" name="id" value="<?php echo $student['id']; ?>">
+                <button type="submit" class="delete-btn">Delete</button>
+            </form>
+        </div>
 
         <?php endwhile; ?>
-
     </section>
 
     <?php endif; ?>
 
 </div>
-
 </body>
 </html>
