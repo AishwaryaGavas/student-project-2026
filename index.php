@@ -1,4 +1,5 @@
 <?php
+session_start();
 require 'db.php';
 
 $sql = "SELECT id, name, roll_no, percentage, result FROM students ORDER BY id DESC";
@@ -26,7 +27,7 @@ $totalStudents = $result->num_rows;
     <h1><?php echo $totalStudents; ?></h1>
 </div>
 
-<a href="students.php" class="add-btn">+ Add New Student</a>
+
 
 <br><br>
 
@@ -68,6 +69,8 @@ $totalStudents = $result->num_rows;
 </div>
 <hr>
 
+<?php if (isset($_SESSION['admin_id'])): ?>
+
 <section class="manage-students">
     <h2>Manage Students</h2>
     <p>Delete student records from your website.</p>
@@ -100,5 +103,6 @@ $totalStudents = $result->num_rows;
 
     <?php endwhile; ?>
 </section>
+<?php endif; ?>
 </body>
 </html>
