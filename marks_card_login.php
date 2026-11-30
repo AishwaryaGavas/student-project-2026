@@ -7,12 +7,9 @@ $message = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $usn = trim($_POST['usn']);
-    $password = $_POST['password'];
 
     $stmt = $conn->prepare(
-        "SELECT id, name, password_hash
-         FROM student_profiles
-         WHERE usn = ?"
+        "SELECT id FROM student_profiles WHERE usn = ?"
     );
 
     $stmt->bind_param("s", $usn);
@@ -20,20 +17,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $student = $stmt->get_result()->fetch_assoc();
 
-    if (
-        $student &&
-        !empty($student['password_hash']) &&
-        password_verify($password, $student['password_hash'])
-    ) {
-        session_regenerate_id(true);
+    if ($student) {
 
+        session_regenerate_id(true);
         $_SESSION['student_id'] = $student['id'];
 
         header("Location: marks_card.php");
         exit;
 
     } else {
-        $message = "Invalid USN or password.";
+        $message = "USN not found. Please check your USN.";
     }
 
     $stmt->close();
@@ -43,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Marks Card Login</title>
+    <title>Student Marks Card</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -51,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <div class="registration-container">
 
     <h1>Student Marks Card</h1>
-    <p>Enter your USN and password</p>
+    <p>Enter your USN to view your marks.</p>
 
     <?php if ($message != ""): ?>
         <p><?= htmlspecialchars($message) ?></p>
@@ -59,11 +52,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <form method="POST">
 
-        <input type="text" name="usn"
-               placeholder="Enter USN" required>
-
-        <input type="password" name="password"
-               placeholder="Enter Password" required>
+        <input type="text"
+               name="usn"
+               placeholder="Enter your USN"
+               required>
 
         <button type="submit">View Marks Card</button>
 
