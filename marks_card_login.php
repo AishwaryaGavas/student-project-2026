@@ -21,7 +21,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         session_regenerate_id(true);
         $_SESSION['student_id'] = $student['id'];
-
+$_SESSION['semester'] = isset($_GET['semester']) ? (int)$_GET['semester'] : 1;
+$_SESSION['term'] = isset($_GET['term']) ? (int)$_GET['term'] : 1;
         header("Location: marks_card.php");
         exit;
 
