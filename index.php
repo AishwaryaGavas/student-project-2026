@@ -22,12 +22,17 @@ $totalStudents = $result->num_rows;
     <p class="subtitle">Welcome to the Student Dashboard</p>
 
     <div class="summary-card">
-        <h2>Total Students</h2>
-        <h1><?php echo $totalStudents; ?></h1>
-    </div>
+    <h2>Total Students</h2>
+    <h1><?php echo $totalStudents; ?></h1>
+</div>
+
 <a href="students.php" class="add-btn">+ Add New Student</a>
 
-    </a>
+<br><br>
+
+<a href="marks_card_login.php" class="add-btn">
+    Student Marks Card Login
+</a>
 
     <h2>Registered Students</h2>
 

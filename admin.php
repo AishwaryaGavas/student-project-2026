@@ -29,6 +29,8 @@ $result = $conn->query(
     <a href="admin_logout.php">Logout</a>
 <br><br>
 <a href="add_marks.php">Add / Edit Student Marks</a>
+<br><br>
+<a href="set_student_password.php">Set Student Password</a>
     <p>Manage registered students</p>
 
     <table>
