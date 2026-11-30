@@ -135,3 +135,52 @@ label {
     background: #c2185b;
 }
 
+/* Landing Page */
+
+.landing-card {
+    background: #f3eaff;
+    border: 1px solid #dfc8ff;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(120, 80, 160, 0.12);
+}
+
+.landing-card h2 {
+    color: #76509c;
+}
+
+.landing-card p {
+    color: #6d6278;
+    margin-bottom: 20px;
+}
+
+.landing-card .add-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #a987d5;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.landing-card .add-btn:hover {
+    background: #8861b5;
+}
+.admin-separate {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.admin-separate a {
+    color: #76509c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.admin-separate a:hover {
+    text-decoration: underline;
+}

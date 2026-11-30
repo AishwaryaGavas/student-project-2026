@@ -22,15 +22,14 @@
     </div>
 
     <div class="landing-card">
-        <h2>Admin Login</h2>
-        <p>Manage students and academic records.</p>
-        <a href="admin_login.php" class="add-btn">Admin Login</a>
+        <h2>Student Dashboard</h2>
+        <p>View academic records and marks.</p>
+        <a href="index.php" class="add-btn">View Dashboard</a>
     </div>
 
-    <div class="landing-card">
-        <h2>Student Dashboard</h2>
-        <p>View student academic records and marks.</p>
-        <a href="index.php" class="add-btn">View Dashboard</a>
+    <div class="admin-separate">
+        <p>Administrator?</p>
+        <a href="admin_login.php">Admin Login</a>
     </div>
 
 </div>
