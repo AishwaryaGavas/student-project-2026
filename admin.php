@@ -19,7 +19,7 @@ $result = $conn->query(
     <link rel="stylesheet" href="style.css">
 </head>
 <body><?php
-session_start();
+
 require 'db.php';
 
 if (!isset($_SESSION['admin_id'])) {
