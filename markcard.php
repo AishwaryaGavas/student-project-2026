@@ -1,5 +1,11 @@
-
 <?php
+session_start();
+
+if (!isset($_SESSION['admin_id'])) {
+    header("Location: admin_login.php");
+    exit;
+}
+
 require 'db.php';
 
 if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {

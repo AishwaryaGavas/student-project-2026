@@ -35,9 +35,17 @@ $totalStudents = $result->num_rows;
     Student Marks Card Login
 </a>
 
-    <h2>Registered Students</h2>
+    <div class="summary-card">
 
-    <table>
+    <h2>Student Marks Card</h2>
+
+    <p>Login with your USN to view your marks.</p>
+
+    <a href="marks_card_login.php" class="add-btn">
+        Student Marks Card Login
+    </a>
+
+</div>
         <tr>
             <th>Roll Number</th>
             <th>Student Name</th>
