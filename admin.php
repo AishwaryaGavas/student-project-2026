@@ -27,7 +27,8 @@ $result = $conn->query(
     <h1>Admin Dashboard</h1>
 
     <a href="admin_logout.php">Logout</a>
-
+<br><br>
+<a href="add_marks.php">Add / Edit Student Marks</a>
     <p>Manage registered students</p>
 
     <table>
