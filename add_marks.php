@@ -127,7 +127,12 @@ $students = $conn->query(
     </form>
 
     <br>
+
     <a href="admin.php">Back to Dashboard</a>
+
+    <br><br>
+
+    <a href="home.php" class="add-btn">Back to Home</a>
 
 </div>
 

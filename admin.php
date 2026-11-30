@@ -10,7 +10,7 @@ if (!isset($_SESSION['admin_id'])) {
 $result = $conn->query(
     "SELECT id, name, usn, department
      FROM student_profiles
-     ORDER BY id DESC"
+     ORDER BY id ASC"
 );
 ?>
 
@@ -27,28 +27,54 @@ $result = $conn->query(
     <h1>Admin Dashboard</h1>
 
     <a href="admin_logout.php">Logout</a>
-<br><br>
-<a href="add_marks.php">Add / Edit Student Marks</a>
-<br><br>
-<a href="set_student_password.php">Set Student Password</a>
+    <br><br>
+
+    <a href="add_marks.php">Add / Edit Student Marks</a>
+    <br><br>
+
     <p>Manage registered students</p>
 
-    <table>
-        <tr>
-            <th>Name</th>
-            <th>USN</th>
-            <th>Department</th>
-        </tr>
+    <div style="overflow-x:auto;">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>USN</th>
+                <th>Department</th>
+                <th>Action</th>
+            </tr>
 
-        <?php while ($student = $result->fetch_assoc()): ?>
-        <tr>
-            <td><?= htmlspecialchars($student['name']) ?></td>
-            <td><?= htmlspecialchars($student['usn']) ?></td>
-            <td><?= htmlspecialchars($student['department']) ?></td>
-        </tr>
-        <?php endwhile; ?>
+            <?php while ($student = $result->fetch_assoc()): ?>
 
-    </table>
+            <tr>
+                <td><?= htmlspecialchars($student['name']) ?></td>
+
+                <td><?= htmlspecialchars($student['usn']) ?></td>
+
+                <td><?= htmlspecialchars($student['department']) ?></td>
+
+                <td>
+                    <form action="delete_student.php" method="POST"
+                          onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                        <input type="hidden" name="id"
+                               value="<?= $student['id'] ?>">
+
+                        <button type="submit" class="delete-btn">
+                            Delete
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+
+            <?php endwhile; ?>
+
+        </table>
+    </div>
+
+    <br><br>
+
+    <a href="home.php" class="add-btn">Back to Home</a>
 
 </div>
 

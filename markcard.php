@@ -35,6 +35,7 @@ if (!$student) {
 <body>
 
 <div class="markcard">
+
     <h1>🎀 STUDENT MARK CARD</h1>
     <p>Academic Performance Report</p>
 
@@ -69,7 +70,14 @@ if (!$student) {
         <h3>Eligibility: <?php echo htmlspecialchars($student['eligibility']); ?></h3>
     </div>
 
+    <br>
+
     <a href="index.php" class="back-btn">← Back to Student List</a>
+
+    <br><br>
+
+    <a href="home.php" class="add-btn">Back to Home</a>
+
 </div>
 
 </body>

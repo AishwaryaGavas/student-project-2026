@@ -62,6 +62,7 @@ if (!$marks) {
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Student Marks Card</title>
     <link rel="stylesheet" href="style.css">
@@ -140,9 +141,9 @@ if (!$marks) {
 
     <?php endif; ?>
 
-    <br>
+    <br><br>
 
-    <a href="index.php" class="add-btn">Back to Homepage</a>
+    <a href="home.php" class="add-btn">Back to Home</a>
 
 </div>
 

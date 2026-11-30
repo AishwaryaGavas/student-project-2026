@@ -4,11 +4,9 @@ require 'db.php';
 
 $message = "";
 
-// Get semester and term selected on homepage
 $semester = isset($_GET['semester']) ? (int)$_GET['semester'] : 1;
 $term = isset($_GET['term']) ? (int)$_GET['term'] : 1;
 
-// Validate selections
 if ($semester < 1 || $semester > 8) {
     $semester = 1;
 }
@@ -17,7 +15,6 @@ if ($term < 1 || $term > 2) {
     $term = 1;
 }
 
-// Process student login
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $usn = trim($_POST['usn']);
@@ -79,9 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <p>Enter your USN to view your marks.</p>
 
     <?php if ($message != ""): ?>
-
         <p><?= htmlspecialchars($message) ?></p>
-
     <?php endif; ?>
 
     <form method="POST">
@@ -102,6 +97,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <button type="submit">View Marks Card</button>
 
     </form>
+
+    <br><br>
+
+    <a href="home.php" class="add-btn">Back to Home</a>
 
 </div>
 

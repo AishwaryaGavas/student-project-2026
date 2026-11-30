@@ -60,6 +60,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     </form>
 
+    <br><br>
+
+    <a href="home.php" class="add-btn">Back to Home</a>
+
 </div>
 
 </body>
